@@ -1,0 +1,20 @@
+name: Start Telegram Stream
+
+on:
+  workflow_dispatch:
+
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Install ffmpeg
+        run: sudo apt-get install -y ffmpeg
+
+      - name: Run stream
+        env:
+          STREAM_URL: ${{ secrets.STREAM_URL }}
+          STREAM_KEY: ${{ secrets.STREAM_KEY }}
+        run: python3 stream.py
