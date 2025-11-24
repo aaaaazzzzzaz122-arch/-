@@ -1,0 +1,42 @@
+"""
+بسم الله الرحمن الرحيم
+مشروع بث قرآن 6 ساعات – سورة البقرة – جمال شاكر عبدالله
+
+شرح الاستخدام:
+1. ارفع ملف MP3 لسورة البقرة على Google Drive أو Dropbox
+2. احصل على الرابط المباشر للملف
+3. استبدل قيمة AUDIO_URL بالرابط المباشر
+4. شغّل الملف على سيرفر مجاني (Railway أو Render)
+5. البث سيستمر 6 ساعات تلقائي
+
+متطلبات التشغيل:
+- Python 3
+- ffmpeg مثبت على السيرفر
+- مكتبة ffmpeg-python
+    تثبيتها: pip install ffmpeg-python
+"""
+
+import asyncio
+import subprocess
+
+# ضع الرابط المباشر للملف هنا
+AUDIO_URL = "https://t.me/t3thanwy2026/156"
+
+# مدة البث بالثواني (6 ساعات)
+DURATION = 6 * 60 * 60  
+
+async def stream_audio():
+    process = subprocess.Popen([
+        "ffmpeg",
+        "-stream_loop", "-1",
+        "-i", AUDIO_URL,
+        "-c", "copy",
+        "-f", "mp3",
+        "pipe:1"
+    ])
+    
+    await asyncio.sleep(DURATION)
+    process.terminate()
+
+if __name__ == "__main__":
+    asyncio.run(stream_audio())
